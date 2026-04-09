@@ -46,9 +46,9 @@ class TransformationLayer:
                 # 2. Apply Anomaly Weighting (The Square Logic)
                 # sign(x) ensures that drops in performance stay negative 
                 # and spikes stay positive, but both get magnified.
-                weighted_values = np.sign(scaled_values) * (scaled_values**2)
+                #weighted_values = np.sign(scaled_values) * (scaled_values**2)
                 
-                scaled_df[col] = weighted_values
+                scaled_df[col] = scaled_values
             else:
                 # If the metric wasn't in the 7-day baseline, we leave it raw
                 # but print a warning so you know to rebuild the baseline.
